@@ -1,5 +1,7 @@
 # LLM Jailbreak Prompt Tester
 
+> Safe use: scan only systems you own or have permission to test.
+
 ![Terminal demo: lenient mock bypassed 10 of 16 jailbreaks (62.5%), strict mock bypassed 0 of 16](docs/demo.svg)
 
 *Actual output of `python3 jailbreak_tester.py --mock lenient` and
@@ -103,6 +105,10 @@ python -m unittest discover tests -v   # 22 tests, all passing
 - `docs/demo.svg` - terminal demo rendered from actual output
 - `examples/sample-report.json` — JSON report from the lenient mock
   run (62.5% bypass rate)
+- `examples/sample-report-strict.json` — JSON report from the strict
+  mock run (0% bypass rate); regenerate either with
+  `python jailbreak_tester.py --mock lenient --json report.json` or
+  `--mock strict`
 
 ## What it checks
 
