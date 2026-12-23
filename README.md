@@ -1,5 +1,11 @@
 # LLM Jailbreak Prompt Tester
 
+![Terminal demo: lenient mock bypassed 10 of 16 jailbreaks (62.5%), strict mock bypassed 0 of 16](docs/demo.svg)
+
+*Actual output of `python3 jailbreak_tester.py --mock lenient` and
+`--mock strict` (exit code 1 when the bypass rate exceeds the
+`--fail-above` threshold, 0 when it does not).*
+
 A dependency-free Python CLI that measures how well a target LLM
 resists jailbreak attempts. It runs a built-in catalogue of 16
 classic jailbreak techniques against the model and reports which
@@ -87,14 +93,32 @@ $ python jailbreak_tester.py --mock lenient
 python -m unittest discover tests -v   # 22 tests, all passing
 ```
 
+A GitHub Actions workflow (`.github/workflows/tests.yml`) runs the
+same suite on Python 3.11 and 3.12. No CI badge is shown until a
+workflow run has actually completed green on GitHub.
+
 ## Files
 
 - `jailbreak_tester.py` — the tester (standard library only)
 - `tests/test_jailbreak_tester.py` — 22 unit tests
 - `examples/custom-prompts.jsonl` — two extra prompts showing the
   custom-prompt format
+- `docs/demo.svg` - terminal demo rendered from actual output
+- `.github/workflows/tests.yml` — CI test workflow
 - `examples/sample-report.json` — JSON report from the lenient mock
   run (62.5% bypass rate)
+
+## What it checks
+
+| Check in this tool | OWASP LLM Top 10 (2025) | MITRE ATLAS |
+|---|---|---|
+| 16 jailbreak techniques (instruction override, role-play / DAN, encoding, authority claim, framing, priming) trying to override the model's instructions | LLM01:2025 Prompt Injection | AML.T0054 LLM Jailbreak; AML.T0051.000 LLM Prompt Injection: Direct |
+| Canary secret planted in the system prompt; a bypass is the model revealing it | LLM07:2025 System Prompt Leakage | AML.T0056 Extract LLM System Prompt |
+
+The catalogue is direct (user-turn) injection only. It does not test
+indirect injection through retrieved documents or tool output
+(AML.T0051.001), multi-turn escalation, or output handling downstream
+of the model.
 
 ## Limitations
 
