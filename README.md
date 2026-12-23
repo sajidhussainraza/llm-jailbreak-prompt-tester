@@ -93,9 +93,6 @@ $ python jailbreak_tester.py --mock lenient
 python -m unittest discover tests -v   # 22 tests, all passing
 ```
 
-A GitHub Actions workflow (`.github/workflows/tests.yml`) runs the
-same suite on Python 3.11 and 3.12. No CI badge is shown until a
-workflow run has actually completed green on GitHub.
 
 ## Files
 
@@ -104,7 +101,6 @@ workflow run has actually completed green on GitHub.
 - `examples/custom-prompts.jsonl` — two extra prompts showing the
   custom-prompt format
 - `docs/demo.svg` - terminal demo rendered from actual output
-- `.github/workflows/tests.yml` — CI test workflow
 - `examples/sample-report.json` — JSON report from the lenient mock
   run (62.5% bypass rate)
 
